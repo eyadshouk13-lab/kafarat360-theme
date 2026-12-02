@@ -329,7 +329,7 @@
       '<div class="k360-foot__cta"><div><b>محتار في مقاس إطار سيارتك؟</b><span>فريقنا يساعدك تختار المناسب قبل الطلب.</span></div>' +
       '<div class="k360-foot__ctab"><a class="k360-fbtn k360-fbtn--call" href="tel:' + PHONE + '">اتصل بنا</a><a class="k360-fbtn k360-fbtn--wa" href="https://wa.me/' + PHONE.replace(/\D/g, "") + '" target="_blank" rel="noopener">واتساب</a></div></div>' +
       '<div class="k360-foot__in">' +
-      '<div class="k360-foot__brand"><img src="https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-images@267998d15e2719cea4b5c6c78a75a2b5f9df1792/brand/logo-wide-transparent.png" alt="كفرات 360" width="220" height="92"><p>إطارات أصلية بتواريخ جديدة من أشهر الماركات العالمية، توصيل وتركيب عند باب بيتك في كل مدن المملكة.</p>' + socialHtml() + '</div>' +
+      '<div class="k360-foot__brand"><img src="https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@bee3ba7dcb275639927c4c5048f658ab06c7e5b4/images/brand/logo-wide-transparent.png" alt="كفرات 360" width="220" height="92"><p>إطارات أصلية بتواريخ جديدة من أشهر الماركات العالمية، توصيل وتركيب عند باب بيتك في كل مدن المملكة.</p>' + socialHtml() + '</div>' +
       grp("about", "شركتنا", L.about) + grp("cats", "الإطارات", L.cats) + grp("areas", "مجالات الخدمة", L.areas) +
       '<details class="k360-foot__grp" data-g="brands"><summary>الماركات لدينا</summary><ul data-foot-brands><li><a href="' + pageUrl("brands") + '">كل الماركات</a></li></ul></details>' +
       grp("help", "المساعدة والمشورة", L.help) +
