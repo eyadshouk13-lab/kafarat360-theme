@@ -558,7 +558,7 @@
   }
 
   /* ---------- full pages on top of Salla's search page: search?q=360&k360=shop|best|cats|brands ---------- */
-  /* ---------- Black Friday offer: buy 3, get the 4th free ----------
+  /* ---------- Opening offer: buy 3, get the 4th free ----------
      Shown to customers only when OFFERS_LIVE is true (or while previewing with ?offers=1).
      The matching "buy 3 get 1 free" special offer must exist in Salla, otherwise the cart charges 4 tires. */
   var OFFERS_LIVE = true;
@@ -602,7 +602,7 @@
     });
   }
 
-  var PAGES = { offers: "عروض الجمعة البيضاء", shop: "جميع المنتجات", best: "الأكثر مبيعاً", cats: "جميع التصنيفات", brands: "العلامات التجارية",
+  var PAGES = { offers: "عروض الافتتاح", shop: "جميع المنتجات", best: "الأكثر مبيعاً", cats: "جميع التصنيفات", brands: "العلامات التجارية",
     deals: "عروض الكفرات", book: "حجز موعد التركيب", areas: "مجالات الخدمة", city: "الإطارات في مدينتك", why: "من نحن", delivery: "التسليم والتركيب", warranty: "ضمان الإطارات", returns: "الإرجاع واسترداد المبلغ",
     privacy: "سياسة الخصوصية", terms: "الشروط والأحكام", support: "خدمة العملاء", sizes: "كيف تقرأ مقاس الإطار" };
   var PHONE = "+966555023836";
@@ -773,11 +773,11 @@
       '<div class="k360-chips">' + COLLECTIONS.map(function (c) { return '<a class="k360-chip" href="' + pageUrl("shop", { col: c.id, title: "كولكشن " + c.ar }) + '">' + c.ar + "</a>"; }).join("") + "</div>";
   }
 
-  /* ---------- Black Friday moving bar above the header ---------- */
+  /* ---------- Opening offers moving bar above the header ---------- */
   function initOfferBar() {
     if (!offerOn() || document.querySelector(".k360-bar")) return;
     var header = document.querySelector(".store-header"); if (!header) return;
-    var msgs = ["الجمعة البيضاء &#x2726; عروض 3+1 و2+2 على كفرات مختارة", "عروض الجمعة البيضاء على إطارات الماركات العالمية", "توصيل وتركيب عند باب بيتك في كل مدن المملكة", "ضمان الوكيل على الإطارات"];
+    var msgs = ["عروض الافتتاح &#x2726; عروض 3+1 و2+2 على كفرات مختارة", "عروض الافتتاح على إطارات الماركات العالمية", "توصيل وتركيب عند باب بيتك في كل مدن المملكة", "ضمان الوكيل على الإطارات"];
     var seg = msgs.map(function (m) { return "<span>" + m + "</span>"; }).join("<i>&#x2726;</i>") + "<i>&#x2726;</i>";
     var bar = document.createElement("a");
     bar.className = "k360-bar"; bar.href = pageUrl("offers");
