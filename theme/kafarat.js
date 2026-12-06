@@ -484,13 +484,13 @@
       box.className = "k360-site k360-pd";
       function pk(n, title, sub, hot) {
         return '<label class="pd-pkg' + (hot ? " hot" : "") + '"><input type="radio" name="k360pkg" value="' + n + '">' + (hot ? "<i>الأكثر مبيعاً</i>" : "") +
-          '<span class="pkg-ic">' + (n === 2 ? "&#x1F6DE;&#x1F6DE;" : "&#x1F6DE;&#x1F6DE;&#x1F6DE;&#x1F6DE;") + "</span><span><b>" + title + "</b><small>" + (n === 4 && t ? dealLabel(t) : sub) + "</small></span><em>" + money(tiresCost(u, n, t)) +
+          '<span class="pkg-ic">' + (n === 1 ? "&#x1F6DE;" : n === 2 ? "&#x1F6DE;&#x1F6DE;" : "&#x1F6DE;&#x1F6DE;&#x1F6DE;&#x1F6DE;") + "</span><span><b>" + title + "</b><small>" + (n === 4 && t ? dealLabel(t) : sub) + "</small></span><em>" + money(tiresCost(u, n, t)) +
           (off || (n === 4 && t) ? '<s style="display:block;font-size:12px;color:var(--muted);font-weight:400">' + money(p.pr * n) + "</s>" : "") + "</em></label>";
       }
       box.innerHTML =
         '<div class="pd-top"><span class="tag">' + esc(TYPES[p.t] || "") + '</span><span class="tag green">&#x1F6E1;&#xFE0F; الضمان: ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span>" + (p.f ? '<span class="tag">Run Flat</span>' : "") + "</div>" +
         '<div class="kv"><div><small>الموديل</small><b>' + esc(p.m) + "</b></div><div><small>سنة الإنتاج</small><b>" + (p.y ? "تاريخ " + p.y : "-") + "</b></div><div><small>مصنوع في</small><b>" + esc(p.c || "-") + "</b></div><div><small>المقاس</small><b dir=\"ltr\">" + sizeOf(p) + "</b></div></div>" +
-        '<div class="pd-pkgs"><b>اختر الباقة</b><div class="pd-pkg-grid">' + pk(2, "باقة الكفرين", "للأمام أو الخلف", false) + pk(4, "باقة الـ 4 كفرات", "طقم كامل للسيارة", true) + "</div>" +
+        '<div class="pd-pkgs"><b>اختر الباقة</b><div class="pd-pkg-grid">' + pk(1, "كفر واحد", "لاستبدال كفر واحد", false) + pk(2, "باقة الكفرين", "للأمام أو الخلف", false) + pk(4, "باقة الـ 4 كفرات", "طقم كامل للسيارة", true) + "</div>" +
         '<div class="buy-row" style="margin-top:12px"><div class="total">الإجمالي: <b data-total></b></div></div></div>' +
         '<div class="ship-box"><div>&#x1F69A; <b>الشحن والتوصيل</b><small>توصيل لجميع مدن المملكة</small></div><div>&#x1F527; <b>التركيب مع الترصيص عند البيت</b><small>فني متنقل يجيك لموقعك</small></div><div>&#x1F468;&#x200D;&#x1F527; <b>دعم الخبراء 24 ساعة</b><small>طوال أيام الأسبوع</small></div></div>';
       var radios = [].slice.call(box.querySelectorAll('input[name="k360pkg"]')), tot = box.querySelector("[data-total]");
