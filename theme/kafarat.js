@@ -563,6 +563,10 @@
   function dealOf(p) { return !offerOn() ? "" : DEALS["31"][p.i] ? "31" : DEALS["22"][p.i] ? "22" : ""; }
   function dealLabel(t) { return t === "31" ? "اشترِ 3 والرابع مجاناً" : t === "22" ? "اشترِ 2 واحصل على 2 مجاناً" : "مجموعة كاملة"; }
   function tiresCost(u, n, t) { var f = Math.floor(n / 4); return t === "31" ? u * (n - f) : t === "22" ? u * (n - 2 * f) : u * n; }
+  function pk1(p, u, id) {
+    var off = p.s && p.s < p.pr;
+    return '<button type="button" class="pkg pk1" data-add="' + id + '" data-q="1"><span class="pkg-t">كفر واحد</span><b>' + money(u) + "</b>" + (off ? "<s>" + money(p.pr) + "</s>" : "") + "<small>&#x1F6D2; أضف</small></button>";
+  }
   function pk4(p, u, id) {
     var t = dealOf(p), off = p.s && p.s < p.pr, was = (t || off) ? p.pr * 4 : 0;
     return '<button type="button" class="pkg hot" data-add="' + id + '" data-q="4"><i>' + dealLabel(t) + '</i><span class="pkg-t">باقة 4 كفرات</span><b>' + money(tiresCost(u, 4, t)) + "</b>" + (was ? "<s>" + money(was) + "</s>" : "") + "<small>&#x1F6D2; أضف</small></button>";
@@ -671,7 +675,7 @@
       '<a href="' + url + '" class="card-title">' + sizeOf(p) + " " + esc(p.b) + " " + esc(p.m) + "</a>" +
       '<div class="card-meta"><span>🛡️ ضمان ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span><span>" + esc(p.c || "") + (p.y ? " · " + p.y : "") + "</span></div>" +
       '<div class="price"><b>' + money(u) + "</b>" + (off ? "<s>" + money(p.pr) + "</s>" : "") + "<small>للإطار</small></div>" +
-      '<div class="pkgs">' +
+      '<div class="pkgs">' + pk1(p, u, p.i) +
       '<button type="button" class="pkg" data-add="' + p.i + '" data-q="2"><span class="pkg-t">باقة كفرين</span><b>' + money(u * 2) + "</b>" + (off ? "<s>" + money(p.pr * 2) + "</s>" : "") + "<small>🛒 أضف</small></button>" +
       pk4(p, u, p.i) +
       "</div>" + BNPL + "</div></article>";
@@ -993,7 +997,7 @@
         '<div class="card-brand">' + (logo ? '<img src="' + LOGO + esc(logo) + '" alt="">' : "") + "<span>" + esc(p.b) + "</span></div>" +
         '<div class="card-meta"><span>&#x1F6E1;&#xFE0F; ضمان ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span><span>" + esc(p.c || "") + (p.y ? " · " + p.y : "") + "</span></div>" +
         '<div class="price"><b>' + money(u) + "</b>" + (off ? "<s>" + money(p.pr) + "</s>" : "") + "<small>للإطار</small></div>" +
-        '<div class="pkgs">' +
+        '<div class="pkgs">' + pk1(p, u, id) +
         '<button type="button" class="pkg" data-add="' + id + '" data-q="2"><span class="pkg-t">باقة كفرين</span><b>' + money(u * 2) + "</b>" + (off ? "<s>" + money(p.pr * 2) + "</s>" : "") + "<small>&#x1F6D2; أضف</small></button>" +
         pk4(p, u, id) + "</div>" + BNPL;
       content.appendChild(box);
@@ -1160,6 +1164,7 @@
   var queued = false;
   function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; scan(); }, 150); }
   function start() {
+    var st = document.createElement("style"); st.textContent = ".k360-site .pkgs .pkg.pk1{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:8px 12px}\nbody.k360-scrolled:has(.k360-hero) .store-header .top-navbar{display:none!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .main-nav-container{height:auto!important;min-height:0!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .main-nav-container .inner{position:static!important;transform:none!important;background:#0b0b0f!important;box-shadow:none!important;padding:8px 0!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .s-cart-summary-count{background:#7B3FE4!important;color:#fff!important}"; document.head.appendChild(st);
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-add]"); if (!b) return;
       e.preventDefault(); e.stopPropagation();
