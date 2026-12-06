@@ -777,7 +777,7 @@
   function initOfferBar() {
     if (!offerOn() || document.querySelector(".k360-bar")) return;
     var header = document.querySelector(".store-header"); if (!header) return;
-    var msgs = ["عروض الافتتاح &#x2726; عروض 3+1 و2+2 على كفرات مختارة", "عروض الافتتاح على إطارات الماركات العالمية", "توصيل وتركيب عند باب بيتك في كل مدن المملكة", "ضمان الوكيل على الإطارات"];
+    var msgs = ["بمناسبة الافتتاح &#x2726; عروض 3+1 و2+2 على كفرات مختارة", "عروض بمناسبة الافتتاح على إطارات الماركات العالمية", "توصيل وتركيب عند باب بيتك في كل مدن المملكة", "ضمان الوكيل على الإطارات"];
     var seg = msgs.map(function (m) { return "<span>" + m + "</span>"; }).join("<i>&#x2726;</i>") + "<i>&#x2726;</i>";
     var bar = document.createElement("a");
     bar.className = "k360-bar"; bar.href = pageUrl("offers");
