@@ -320,8 +320,9 @@
       grp("help", "المساعدة والمشورة", L.help) +
       '<details class="k360-foot__grp" data-g="contact"><summary>تواصل معنا</summary><ul><li><a href="tel:' + PHONE + '" dir="ltr">' + PHONE_LOCAL + '</a></li><li><a href="mailto:' + EMAIL + '" dir="ltr">' + EMAIL + '</a></li><li><a href="' + pageUrl("support") + '">خدمة العملاء</a></li></ul></details>' +
       "</div>" +
-      '<div class="k360-foot__pay"><span>ادفع بثقة عبر</span>' + pay.map(function (s) { return '<img src="' + s + '" alt="طريقة دفع" width="48" height="26" loading="lazy">'; }).join("") +
-      BNPL_IMGS + "</div>" +
+      '<div class="k360-foot__pay"><span>ادفع بثقة عبر</span>' + pay.filter(function (s, k) { return pay.indexOf(s) === k; }).map(function (s) { return '<img src="' + s + '" alt="طريقة دفع" width="48" height="26" loading="lazy">'; }).join("") +
+      /* add our Tabby / Tamara / MISpay logos only when Salla's own list doesn't already show that provider */
+      (BNPL_IMGS.match(/<img[^>]*>/g) || []).filter(function (im) { var k = (/class="k360-bn (\w+)"/.exec(im) || [])[1]; return !k || !pay.some(function (s) { return s.toLowerCase().indexOf(k) >= 0; }); }).join("") + "</div>" +
       '<div class="k360-foot__bar"><span>السجل التجاري 7040763810</span><span>&copy; ' + new Date().getFullYear() + " كفرات 360. جميع الحقوق محفوظة.</span></div>";
     Array.prototype.forEach.call(f.children, function (c) { c.style.display = "none"; });
     f.appendChild(box);
