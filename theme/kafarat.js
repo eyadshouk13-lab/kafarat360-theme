@@ -318,7 +318,7 @@
       grp("about", "شركتنا", L.about) + grp("cats", "الإطارات", L.cats) + grp("areas", "مجالات الخدمة", L.areas) +
       '<details class="k360-foot__grp" data-g="brands"><summary>الماركات لدينا</summary><ul data-foot-brands><li><a href="' + pageUrl("brands") + '">كل الماركات</a></li></ul></details>' +
       grp("help", "المساعدة والمشورة", L.help) +
-      '<details class="k360-foot__grp" data-g="contact"><summary>تواصل معنا</summary><ul><li><a href="tel:' + PHONE + '" dir="ltr">' + PHONE + '</a></li><li><a href="' + pageUrl("support") + '">خدمة العملاء</a></li></ul></details>' +
+      '<details class="k360-foot__grp" data-g="contact"><summary>تواصل معنا</summary><ul><li><a href="tel:' + PHONE + '" dir="ltr">' + PHONE_LOCAL + '</a></li><li><a href="mailto:' + EMAIL + '" dir="ltr">' + EMAIL + '</a></li><li><a href="' + pageUrl("support") + '">خدمة العملاء</a></li></ul></details>' +
       "</div>" +
       '<div class="k360-foot__pay"><span>ادفع بثقة عبر</span>' + pay.map(function (s) { return '<img src="' + s + '" alt="طريقة دفع" width="48" height="26" loading="lazy">'; }).join("") +
       BNPL_IMGS + "</div>" +
@@ -506,7 +506,8 @@
       radios.forEach(function (r) { r.addEventListener("change", function () { setQty(+r.value); }); });
       qty.addEventListener("input", paint); qty.addEventListener("change", paint);
       var qi = document.querySelector("salla-quantity-input"); if (qi) { qi.addEventListener("click", function () { setTimeout(paint, 120); }); }
-      form.parentNode.insertBefore(box, form);
+      var fit = document.querySelector(".k360-fit");
+      if (fit && fit.parentNode === form.parentNode) form.parentNode.insertBefore(box, fit); else form.parentNode.insertBefore(box, form);
       paint();
     }).catch(function () {});
   }
@@ -594,7 +595,7 @@
   var PAGES = { offers: "عروض الافتتاح", shop: "جميع المنتجات", best: "الأكثر مبيعاً", cats: "جميع التصنيفات", brands: "العلامات التجارية",
     deals: "عروض الكفرات", book: "حجز موعد التركيب", areas: "مجالات الخدمة", city: "الإطارات في مدينتك", why: "من نحن", delivery: "التسليم والتركيب", warranty: "ضمان الإطارات", returns: "الإرجاع واسترداد المبلغ",
     privacy: "سياسة الخصوصية", terms: "الشروط والأحكام", support: "خدمة العملاء", sizes: "كيف تقرأ مقاس الإطار" };
-  var PHONE = "+966555023836";
+  var PHONE = "+966555023627", PHONE_LOCAL = "0555023627", EMAIL = "support.kafarat360@gmail.com", OLD_PHONES = ["966555023836"];
   var INFO = {
     why: '<div class="k360-about">' +
       '<section class="ab-hero"><span class="ab-tag">من نحن</span><h2>كفرات 360… متجر متخصص بالإطارات فقط</h2>' +
@@ -643,7 +644,7 @@
       '<h3>الملكية الفكرية</h3><p>جميع محتويات المتجر من شعارات وصور ونصوص مملوكة لكفرات 360 أو لأصحاب العلامات التجارية، ولا يجوز نسخها دون إذن.</p>' +
       '<h3>حدود المسؤولية</h3><p>لا نتحمل مسؤولية الأضرار غير المباشرة الناتجة عن استخدام المتجر، وفق ما يسمح به النظام.</p>' +
       '<h3>النظام المطبق</h3><p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية.</p>',
-    support: '<h2>خدمة العملاء</h2><p>فريقنا جاهز لمساعدتك في اختيار الإطارات والمقاس والطلبات.</p><h3>اتصل بنا</h3><p><a href="tel:' + PHONE + '" dir="ltr">' + PHONE + '</a></p><p>السجل التجاري: 7040763810</p>',
+    support: '<h2>خدمة العملاء</h2><p>فريقنا جاهز لمساعدتك في اختيار الإطارات والمقاس والطلبات.</p><h3>اتصل بنا</h3><p><a href="tel:' + PHONE + '" dir="ltr">' + PHONE_LOCAL + '</a> &middot; <a href="https://wa.me/' + PHONE.replace(/\D/g, "") + '" target="_blank" rel="noopener">واتساب</a></p><h3>البريد الإلكتروني</h3><p><a href="mailto:' + EMAIL + '" dir="ltr">' + EMAIL + '</a></p><p>السجل التجاري: 7040763810</p>',
     sizes: '<h2>كيف تقرأ مقاس الإطار</h2><p>تجد على جدار الإطار رقماً مثل <b dir="ltr">205/55R16</b>:</p><ul><li><b>205</b>: عرض الإطار بالملم.</li><li><b>55</b>: ارتفاع الجدار كنسبة مئوية من العرض.</li><li><b>R</b>: نوع البناء (راديال).</li><li><b>16</b>: قطر الجنط بالإنش.</li></ul><p>وغالباً بعده رقم حمل وحرف سرعة مثل <b dir="ltr">91V</b>. تستطيع أيضاً البحث بنوع سيارتك أو باسم الإطار من <a href="@finder">باحث المقاس</a>.</p>'
   };
   var CATS = [
@@ -1141,6 +1142,92 @@
       }).join("") + "</div></div>";
   }
 
+
+  /* ---------- customer-service bar at the top of the header ---------- */
+  function initCsBar() {
+    var header = document.querySelector(".store-header"); if (!header || header.querySelector(".k360-cs")) return;
+    var bar = document.createElement("div");
+    bar.className = "k360-cs";
+    bar.innerHTML = '<div class="k360-cs__in"><span class="k360-cs__t">&#x1F3A7; خدمة العملاء</span>' +
+      '<a class="k360-cs__l" href="tel:' + PHONE + '" aria-label="اتصل بخدمة العملاء ' + PHONE_LOCAL + '"><span aria-hidden="true">&#x1F4DE;</span><span dir="ltr">' + PHONE_LOCAL + "</span></a>" +
+      '<a class="k360-cs__l" href="mailto:' + EMAIL + '" aria-label="راسل خدمة العملاء"><span aria-hidden="true">&#x2709;&#xFE0F;</span><span dir="ltr">' + EMAIL + "</span></a></div>";
+    header.insertBefore(bar, header.firstChild);
+  }
+
+  /* ---------- Salla's own contact links (header / footer) still carry the old number until it is changed in the dashboard ---------- */
+  function fixContacts() {
+    [].forEach.call(document.querySelectorAll('a[href^="tel:"], a[href*="wa.me/"], a[href*="whatsapp.com/send"]'), function (a) {
+      var h = a.getAttribute("href"), d = h.replace(/\D/g, "");
+      if (!OLD_PHONES.some(function (o) { return d.indexOf(o) >= 0; })) return;
+      a.setAttribute("href", /^tel:/.test(h) ? "tel:" + PHONE : h.replace(/966555023836/g, PHONE.replace(/\D/g, "")));
+      if (a.getAttribute("aria-label")) a.setAttribute("aria-label", PHONE_LOCAL);
+      [].forEach.call(a.querySelectorAll("span"), function (sp) { if (!sp.children.length && /966555023836/.test(sp.textContent.replace(/\D/g, ""))) { sp.textContent = PHONE_LOCAL; sp.setAttribute("dir", "ltr"); } });
+    });
+  }
+
+  /* ---------- product page: free oil change + free fitting banners (4 tires) ---------- */
+  function initOfferBanners() {
+    var cfg = window.salla && salla.config;
+    if (!cfg || cfg.get("page.slug") !== "product.single" || document.querySelector(".k360-oil")) return;
+    var id = cfg.get("page.id"), form = document.querySelector("form.product-form");
+    if (!id || !form) return;
+    load("products.json").then(function (d) {
+      if (!d.some(function (x) { return x.i === id; }) || document.querySelector(".k360-oil")) return; /* tires only */
+      var oil = document.createElement("div");
+      oil.className = "k360-oil";
+      oil.innerHTML = '<div class="k360-oil__head"><span class="k360-oil__ic" aria-hidden="true">&#x1F6E2;&#xFE0F;</span><div><b>اشترِ 4 كفرات واحصل على تغيير زيت مجاني &#x1F381;</b><small>عرض خاص من كفرات 360 عند شراء طقم كامل</small></div></div>' +
+        '<details class="k360-oil__more"><summary>شروط العرض وطريقة الاستفادة</summary>' +
+        '<div class="k360-oil__body"><h4>الشروط</h4><ul><li>يسري العرض عند شراء 4 كفرات أو أكثر في نفس الطلب.</li><li>تغيير زيت مجاني واحد لسيارة واحدة لكل طلب.</li></ul>' +
+        '<h4>طريقة الاستفادة</h4><ol><li>اختر <b>باقة الـ 4 كفرات</b> (أو الكمية 4) وأضفها للسلة.</li><li>يُضاف تغيير الزيت المجاني لطلبك تلقائياً عند إتمام الشراء.</li><li>نتواصل معك بعد الطلب لتحديد موعد تغيير الزيت.</li></ol>' +
+        '<p>لأي استفسار: <a href="tel:' + PHONE + '" dir="ltr">' + PHONE_LOCAL + '</a> أو <a href="https://wa.me/' + PHONE.replace(/\D/g, "") + '" target="_blank" rel="noopener">واتساب</a></p></div></details>';
+      var fit = document.createElement("div");
+      fit.className = "k360-fit";
+      fit.innerHTML = '<span class="k360-fit__ic" aria-hidden="true">&#x1F527;</span><b>تركيب وترصيص مجاني عند شراء 4 كفرات</b><span class="k360-fit__q" data-fit-q></span>';
+      var pd = document.querySelector(".k360-pd");
+      form.parentNode.insertBefore(oil, pd && pd.parentNode === form.parentNode ? pd : form);
+      form.parentNode.insertBefore(fit, form);
+      var qty = document.querySelector('input[name="quantity"]'), q = fit.querySelector("[data-fit-q]");
+      function paint() {
+        var n = Math.max(1, qty ? +qty.value || 1 : 1), ok = n >= 4;
+        fit.classList.toggle("is-ok", ok); oil.classList.toggle("is-ok", ok);
+        q.textContent = ok ? "\u2713 طلبك مؤهّل" : "أضف " + (4 - n).toLocaleString("ar-SA") + " للحصول عليه";
+      }
+      if (qty) { qty.addEventListener("input", paint); qty.addEventListener("change", paint); }
+      form.addEventListener("click", function () { setTimeout(paint, 150); });
+      document.addEventListener("change", function (e) { if (e.target && e.target.name === "k360pkg") setTimeout(paint, 50); });
+      paint();
+    }).catch(function () {});
+  }
+  var EXTRA_CSS =
+    ".k360-cs{background:#7B3FE4;color:#fff;font-size:12.5px;line-height:1.3;position:relative;z-index:61}" +
+    ".k360-cs__in{max-width:1280px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;min-height:32px;box-sizing:border-box}" +
+    ".k360-cs__t{font-weight:700}" +
+    ".k360-cs__l{color:#fff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}" +
+    ".k360-cs__l:hover{text-decoration:underline!important}" +
+    "@media(max-width:480px){.k360-cs{font-size:11.5px}.k360-cs__in{gap:2px 12px;padding:5px 10px}}" +
+    "body.k360-scrolled:has(.k360-hero) .store-header .k360-cs{display:none}" +
+    ".k360-oil{margin:12px 0;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#7B3FE4,#5a22c8);color:#fff;box-shadow:0 6px 18px rgba(123,63,228,.25)}" +
+    ".k360-oil__head{display:flex;align-items:center;gap:12px;padding:14px 16px}" +
+    ".k360-oil__ic{font-size:30px;line-height:1;flex:0 0 auto}" +
+    ".k360-oil__head b{display:block;font-size:16px;line-height:1.45}" +
+    ".k360-oil__head small{display:block;opacity:.85;font-size:12.5px;margin-top:2px}" +
+    ".k360-oil__more{background:rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.18)}" +
+    ".k360-oil__more summary{cursor:pointer;padding:10px 16px;font-weight:700;font-size:13.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}" +
+    ".k360-oil__more summary::-webkit-details-marker{display:none}" +
+    ".k360-oil__more summary:after{content:'+';font-size:18px;line-height:1}" +
+    ".k360-oil__more[open] summary:after{content:'\\2212'}" +
+    ".k360-oil__body{background:#fff;color:#1d1d24;padding:12px 16px 14px;font-size:13.5px;line-height:1.7}" +
+    ".k360-oil__body h4{font-size:14px;font-weight:700;color:#5a22c8;margin:4px 0}" +
+    ".k360-oil__body ul,.k360-oil__body ol{margin:0 0 8px;padding-inline-start:20px}" +
+    ".k360-oil__body ul{list-style:disc}.k360-oil__body ol{list-style:decimal}" +
+    ".k360-oil__body p{margin:6px 0 0}.k360-oil__body a{color:#7B3FE4;font-weight:700}" +
+    ".k360-fit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 12px;padding:12px 14px;border:2px dashed #7B3FE4;border-radius:12px;background:#f4eefe;color:#3b1a85;font-size:14.5px;line-height:1.5}" +
+    ".k360-fit__ic{font-size:20px;line-height:1}" +
+    ".k360-fit b{flex:1 1 200px}" +
+    ".k360-fit__q{font-size:12px;font-weight:700;background:#7B3FE4;color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap}" +
+    ".k360-fit.is-ok{border-style:solid;background:#ecfdf3;border-color:#16a34a;color:#14532d}.k360-fit.is-ok .k360-fit__q{background:#16a34a}" +
+    "@media(max-width:480px){.k360-oil__head b{font-size:15px}.k360-fit{font-size:13.5px}}";
+
   /* ---------- start ---------- */
   var INIT = { slider: initSlider, finder: initFinder, collections: initCollections, tabs: initTabs, garage: initGarage, shop: initShop, brands: initBrands, top: initTop, map: initMap, deals: initDeals };
   function scan() {
@@ -1152,6 +1239,7 @@
     });
     var cards = document.querySelectorAll(".s-product-card-entry");
     for (var i = 0; i < cards.length; i++) { addRibbon(cards[i]); enhanceCard(cards[i]); }
+    initOfferBanners();
     initPackages();
     initPageRibbon();
     initPageLogo();
@@ -1159,12 +1247,15 @@
     initFooter();
     initDrawer();
     initOfferBar();
+    initCsBar();
+    fixContacts();
     initHeroVideo();
   }
   var queued = false;
   function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; scan(); }, 150); }
   function start() {
     var st = document.createElement("style"); st.textContent = ".k360-site .pkgs .pkg.pk1{grid-column:1/-1;flex-direction:row;justify-content:space-between;padding:8px 12px}\nbody.k360-scrolled:has(.k360-hero) .store-header .top-navbar{display:none!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .main-nav-container{height:auto!important;min-height:0!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .main-nav-container .inner{position:static!important;transform:none!important;background:#0b0b0f!important;box-shadow:none!important;padding:8px 0!important}\nbody.k360-scrolled:has(.k360-hero) .store-header .s-cart-summary-count{background:#7B3FE4!important;color:#fff!important}"; document.head.appendChild(st);
+    var st2 = document.createElement("style"); st2.textContent = EXTRA_CSS; document.head.appendChild(st2);
     document.addEventListener("click", function (e) {
       var b = e.target.closest && e.target.closest("[data-add]"); if (!b) return;
       e.preventDefault(); e.stopPropagation();
