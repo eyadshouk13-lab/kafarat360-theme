@@ -332,10 +332,56 @@
     }).catch(function () {});
   }
   function initDrawer() {
-    /* Salla now adds its blog link ("مركز المعلومات") to the menu, so fill the drawer unless we already did; the blog link lives in the footer */
+    /* mobile side menu: grouped, offers and size search first. Salla adds its blog link to the menu, so we always replace it (the blog link lives in the footer) */
     var ul = document.querySelector(".mm-ocd .main-menu"); if (ul && !ul.getAttribute("data-k360")) {
-      ul.setAttribute("data-k360", "1");
-      ul.innerHTML = siteLinks().shop.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("");
+      ul.setAttribute("data-k360", "1"); ul.classList.add("k360-dr");
+      if (!document.getElementById("k360-dr-css")) {
+        var st = document.createElement("style"); st.id = "k360-dr-css";
+        st.textContent = ".mm-ocd .main-menu.k360-dr{padding:12px 14px 24px!important;background:#fff}" +
+          ".k360-dr li{list-style:none;margin:0;border:0!important}" +
+          ".k360-dr li.dr-h{padding:16px 4px 6px;font-size:12px;font-weight:700;color:#8a84a3;letter-spacing:0}" +
+          ".mm-ocd .main-menu.k360-dr li a{display:flex!important;align-items:center;gap:12px;padding:11px 10px!important;border:0!important;border-radius:12px;color:#1b1530!important;font-weight:600;font-size:15px;text-decoration:none}" +
+          ".mm-ocd .main-menu.k360-dr li a:active,.mm-ocd .main-menu.k360-dr li a:hover{background:#f4f0ff}" +
+          ".k360-dr .dr-i{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#f1ecff;color:#7c4dff;display:grid;place-items:center}" +
+          ".k360-dr .dr-i svg{width:19px;height:19px}" +
+          ".k360-dr .dr-t{display:flex;flex-direction:column;line-height:1.3}.k360-dr .dr-t small{font-size:12px;font-weight:500;color:#8a84a3}" +
+          ".mm-ocd .main-menu.k360-dr li.dr-cta a{background:linear-gradient(135deg,#7c4dff,#5b2ee0);color:#fff!important;padding:14px!important;margin-bottom:4px;box-shadow:0 6px 16px rgba(124,77,255,.3)}" +
+          ".k360-dr li.dr-cta .dr-i{background:rgba(255,255,255,.18);color:#fff}.k360-dr li.dr-cta .dr-t small{color:rgba(255,255,255,.85)}" +
+          ".k360-dr li.dr-hot .dr-i{background:#fff3df;color:#e08600}" +
+          ".k360-dr .dr-b{margin-inline-start:auto;font-size:11px;font-weight:700;background:#ff4d4f;color:#fff;border-radius:999px;padding:2px 8px}";
+        document.head.appendChild(st);
+      }
+      var I = {
+        search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+        fire: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>',
+        tag: '<path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.3"/>',
+        star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+        tire: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>',
+        brand: '<path d="M12 3 4 7v5c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/>',
+        grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+        car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',
+        home: '<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>'
+      };
+      var ic = function (k) { return '<span class="dr-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + "</svg></span>"; };
+      var home = base().replace(/\/?$/, "/");
+      var it = function (cls, url, icon, title, sub, badge) {
+        return '<li' + (cls ? ' class="' + cls + '"' : "") + '><a href="' + url + '">' + ic(icon) + '<span class="dr-t">' + title + (sub ? "<small>" + sub + "</small>" : "") + "</span>" + (badge ? '<span class="dr-b">' + badge + "</span>" : "") + "</a></li>";
+      };
+      var h = function (t) { return '<li class="dr-h">' + t + "</li>"; };
+      ul.innerHTML =
+        it("dr-cta", home + "#k360-finder", "search", "ابحث بمقاس سيارتك", "نطلع لك الكفرات المناسبة") +
+        h("العروض") +
+        it("dr-hot", pageUrl("offers"), "fire", "كل العروض", "خصومات على ماركات عالمية") +
+        it("", pageUrl("deals", { t: "31", title: "عروض 3+1" }), "tag", "عروض 3+1", "اشترِ 3 والرابع مجاناً") +
+        it("", pageUrl("deals", { t: "22", title: "عروض 2+2" }), "tag", "عروض 2+2", "اشترِ 2 واحصل على 2 مجاناً") +
+        h("تسوّق") +
+        it("", pageUrl("best"), "star", "الأكثر مبيعاً") +
+        it("", pageUrl("shop"), "tire", "جميع المنتجات") +
+        it("", pageUrl("brands"), "brand", "العلامات التجارية") +
+        it("", pageUrl("cats"), "grid", "جميع التصنيفات") +
+        h("حسابي") +
+        it("", home + "#k360-garage", "car", "ماي جراش", "احفظ سيارتك ومقاس كفراتها") +
+        it("", home, "home", "الرئيسية");
     }
     [].forEach.call(document.querySelectorAll('.store-header a[href$="/blog"]'), function (a) {
       if (a.closest(".mm-ocd")) return;
