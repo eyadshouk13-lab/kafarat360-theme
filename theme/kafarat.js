@@ -337,9 +337,10 @@
       ul.setAttribute("data-k360", "1"); ul.classList.add("k360-dr");
       if (!document.getElementById("k360-dr-css")) {
         var st = document.createElement("style"); st.id = "k360-dr-css";
-        st.textContent = ".mm-ocd .main-menu.k360-dr{padding:12px 14px 24px!important;background:#fff}" +
-          ".k360-dr li{list-style:none;margin:0;border:0!important}" +
-          ".k360-dr li.dr-h{padding:16px 4px 6px;font-size:12px;font-weight:700;color:#8a84a3;letter-spacing:0}" +
+        st.textContent = ".mm-ocd .main-menu.k360-dr{box-sizing:border-box!important;width:100%!important;left:0!important;right:0!important;padding:12px 14px 24px!important;background:#fff;overflow-y:auto}" +
+          ".k360-dr li:before,.k360-dr li:after,.k360-dr a:before,.k360-dr a:after{display:none!important}" +
+          ".mm-ocd .main-menu.k360-dr li{list-style:none;margin:0!important;padding:0!important;border:0!important;width:auto!important}" +
+          ".mm-ocd .main-menu.k360-dr li.dr-h{padding:16px 6px 6px!important;font-size:12px;font-weight:700;color:#8a84a3;letter-spacing:0}" +
           ".mm-ocd .main-menu.k360-dr li a{display:flex!important;align-items:center;gap:12px;padding:11px 10px!important;border:0!important;border-radius:12px;color:#1b1530!important;font-weight:600;font-size:15px;text-decoration:none}" +
           ".mm-ocd .main-menu.k360-dr li a:active,.mm-ocd .main-menu.k360-dr li a:hover{background:#f4f0ff}" +
           ".k360-dr .dr-i{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:#f1ecff;color:#7c4dff;display:grid;place-items:center}" +
