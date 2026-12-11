@@ -393,6 +393,162 @@
     });
   }
 
+  /* ---------- information center (Salla blog): Tire X-style card grid in the store's purple / black look ---------- */
+  var BLOG_CSS = ".k360-blog{--p:#7B3FE4;--pd:#5b2ee0;--ink:#15111f;--mut:#6f6987;--ln:#ece8f6;font-family:inherit;margin:0 0 40px}" +
+    ".k360-blog *{box-sizing:border-box}" +
+    ".k360-blog .bl-hero{position:relative;overflow:hidden;border-radius:22px;padding:44px 36px;color:#fff;background:radial-gradient(120% 140% at 100% 0,#7B3FE4 0,#3a1d8f 38%,#0b0b0f 78%);margin-bottom:28px}" +
+    ".k360-blog .bl-hero:after{content:'';position:absolute;inset:auto -60px -90px auto;width:280px;height:280px;border-radius:50%;border:38px solid rgba(255,255,255,.05)}" +
+    ".k360-blog .bl-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}" +
+    ".k360-blog .bl-hero h1{font-size:34px;line-height:1.35;font-weight:800;margin:14px 0 10px;color:#fff}" +
+    ".k360-blog .bl-hero h1 em{font-style:normal;color:#c7b0ff}" +
+    ".k360-blog .bl-hero p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.82);max-width:620px;margin:0}" +
+    ".k360-blog .bl-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.k360-blog .bl-stats span{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 14px;font-size:13px}.k360-blog .bl-stats b{font-size:16px;margin-inline-end:4px}" +
+    ".k360-blog .bl-feat{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid var(--ln);border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 10px 30px rgba(40,20,90,.07);transition:box-shadow .3s,transform .3s;margin-bottom:34px}" +
+    ".k360-blog .bl-feat:hover{box-shadow:0 18px 40px rgba(40,20,90,.14);transform:translateY(-2px)}" +
+    ".k360-blog .bl-feat .bl-img{aspect-ratio:16/9;height:100%}" +
+    ".k360-blog .bl-feat .bl-body{padding:30px;display:flex;flex-direction:column;justify-content:center;gap:12px}" +
+    ".k360-blog .bl-feat h2{font-size:24px;line-height:1.5;font-weight:800;margin:0}" +
+    ".k360-blog .bl-new{align-self:flex-start;background:#f1ecff;color:var(--p);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}" +
+    ".k360-blog .bl-img{position:relative;display:block;overflow:hidden;background:#0b0b0f}" +
+    ".k360-blog .bl-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}" +
+    ".k360-blog a:hover .bl-img img{transform:scale(1.04)}" +
+    ".k360-blog .bl-date{position:absolute;top:14px;right:14px;background:#fff;border-radius:12px;min-width:56px;padding:7px 8px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.15);line-height:1.1}" +
+    ".k360-blog .bl-date b{display:block;font-size:20px;font-weight:800;color:var(--ink)}.k360-blog .bl-date small{font-size:11px;color:var(--mut);font-weight:700}" +
+    ".k360-blog .bl-ex{font-size:14px;line-height:1.85;color:var(--mut);margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}" +
+    ".k360-blog .bl-meta{display:flex;gap:14px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}" +
+    ".k360-blog .bl-more{color:var(--p);font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:6px;margin-top:auto}" +
+    ".k360-blog .bl-btn{align-self:flex-start;background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;font-weight:800;font-size:14px;padding:11px 22px;border-radius:12px;box-shadow:0 8px 20px rgba(123,63,228,.3)}" +
+    ".k360-blog .bl-h{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--ink);margin:0 0 18px}.k360-blog .bl-h:before{content:'';width:6px;height:24px;border-radius:4px;background:var(--p)}" +
+    ".k360-blog .bl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}" +
+    ".k360-blog .bl-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--ln);border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 6px 20px rgba(40,20,90,.06);transition:box-shadow .3s,transform .3s}" +
+    ".k360-blog .bl-card:hover{box-shadow:0 16px 36px rgba(40,20,90,.13);transform:translateY(-3px)}" +
+    ".k360-blog .bl-card .bl-img{aspect-ratio:16/9}" +
+    ".k360-blog .bl-card .bl-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}" +
+    ".k360-blog .bl-card h3{font-size:17px;line-height:1.6;font-weight:800;margin:0}" +
+    ".k360-blog .bl-cta{margin-top:40px;border-radius:22px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#0b0b0f;color:#fff;background-image:radial-gradient(90% 160% at 0 100%,rgba(123,63,228,.55),transparent 60%)}" +
+    ".k360-blog .bl-cta b{font-size:20px;display:block;margin-bottom:6px}.k360-blog .bl-cta span{color:rgba(255,255,255,.75);font-size:14px}" +
+    ".k360-blog .bl-cta-b{display:flex;gap:10px;flex-wrap:wrap}.k360-blog .bl-cta-b a{padding:12px 20px;border-radius:12px;font-weight:800;font-size:14px;text-decoration:none}" +
+    ".k360-blog .bl-cta-b a.p{background:var(--p);color:#fff}.k360-blog .bl-cta-b a.w{background:#25d366;color:#fff}" +
+    "@media (max-width:900px){.k360-blog .bl-grid{grid-template-columns:repeat(2,1fr)}.k360-blog .bl-feat{grid-template-columns:1fr}}" +
+    "@media (max-width:600px){.k360-blog .bl-hero{padding:30px 20px;border-radius:18px}.k360-blog .bl-hero h1{font-size:26px}.k360-blog .bl-grid{grid-template-columns:1fr;gap:18px}.k360-blog .bl-feat .bl-body{padding:20px}.k360-blog .bl-feat h2{font-size:20px}.k360-blog .bl-cta{padding:22px}}" +
+    /* single article */
+    "body.blog-single .k360-post-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-6px 0 22px}" +
+    "body.blog-single .k360-post-head .t{background:#f1ecff;color:#7B3FE4;font-weight:800;font-size:12px;padding:5px 12px;border-radius:999px;text-decoration:none}" +
+    "body.blog-single .k360-post-head .r{font-size:13px;color:#6f6987}" +
+    "body.blog-single .k360-share{display:flex;gap:8px;margin-inline-start:auto}" +
+    "body.blog-single .k360-share a,body.blog-single .k360-share button{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid #ece8f6;background:#fff;color:#15111f;cursor:pointer}" +
+    "body.blog-single .k360-share svg{width:17px;height:17px}" +
+    "body.blog-single main article.k360-art{font-size:16px!important;line-height:1.95!important;color:#2a2438}" +
+    "body.blog-single article.k360-art h2{font-size:22px;font-weight:800;margin:34px 0 12px;color:#15111f;scroll-margin-top:110px}" +
+    "body.blog-single article.k360-art h3{font-size:18px;font-weight:800;margin:24px 0 10px;color:#15111f}" +
+    "body.blog-single article.k360-art img{border-radius:16px}" +
+    "body.blog-single article.k360-art table{width:100%;border-collapse:collapse;border-radius:14px;overflow:hidden;font-size:14px}" +
+    "body.blog-single article.k360-art th{background:#7B3FE4;color:#fff;padding:10px}body.blog-single article.k360-art td{padding:10px;border-bottom:1px solid #ece8f6}" +
+    "body.blog-single article.k360-art tr:nth-child(even) td{background:#faf8ff}" +
+    "body.blog-single .k360-toc{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px;padding:0!important;list-style:none!important}" +
+    "body.blog-single .k360-toc li{margin:0!important;list-style:none!important}" +
+    "body.blog-single .k360-toc a{display:inline-block;background:#f4f0ff;border:1px solid #e2d8ff;color:#4b2bb0;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:12px;text-decoration:none;line-height:1.5}" +
+    "body.blog-single .k360-toc a:hover{background:#7B3FE4;color:#fff;border-color:#7B3FE4}" +
+    "body.blog-single .k360-progress{position:fixed;top:0;right:0;height:3px;background:linear-gradient(90deg,#7B3FE4,#b18cff);z-index:9999;width:0;transition:width .1s}";
+
+  function readTime(n) { return n === 1 ? "دقيقة قراءة" : n === 2 ? "دقيقتان قراءة" : n + (n < 11 ? " دقائق" : " دقيقة") + " قراءة"; }
+  function blogCss() { if (document.getElementById("k360-blog-css")) return; var st = document.createElement("style"); st.id = "k360-blog-css"; st.textContent = BLOG_CSS; document.head.appendChild(st); }
+  /* "١١ ديسمبر ٢٠٢٦" -> ["١١", "ديسمبر"] */
+  function blogDate(s) { var p = String(s || "").trim().split(/\s+/); return p.length >= 2 ? [p[0], p[1]] : null; }
+  /* each article's real cover is the first picture inside it (Salla's featured image is a shared placeholder); cached per article */
+  function blogInfo(url) {
+    var key = "k360-bl:" + ((/a-(\d+)/.exec(url) || [])[1] || url);
+    try { var c = JSON.parse(localStorage.getItem(key) || "null"); if (c && c.v === 1) return Promise.resolve(c); } catch (e) {}
+    return fetch(url, { credentials: "same-origin" }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, "text/html"), a = d.querySelector("main article");
+      var img = a && a.querySelector("img"), words = a ? a.textContent.trim().split(/\s+/).length : 0;
+      var o = { v: 1, img: img ? img.getAttribute("src") : "", min: Math.max(1, Math.round(words / 200)) };
+      try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
+      return o;
+    }).catch(function () { return { img: "", min: 0 }; });
+  }
+  function initBlogIndex() {
+    if (!document.body.classList.contains("blog-index")) return;
+    var wrap = document.querySelector("main .container"); if (!wrap || wrap.querySelector(".k360-blog")) return;
+    var cards = [].slice.call(wrap.querySelectorAll('[data-testid="store-blog-article-card"], .post-entry')), seen = {}, posts = [];
+    cards.forEach(function (c) {
+      var a = c.querySelector('a[href*="/a-"]'); if (!a || seen[a.href]) return; seen[a.href] = 1;
+      var t = c.querySelector(".post-entry__title, h3"), ex = c.querySelector("p"), img = c.querySelector("img"), dt = c.querySelector(".sicon-calendar-date + span, [class*=calendar] + span");
+      posts.push({ url: a.href, title: t ? t.textContent.trim() : "", ex: ex ? ex.textContent.trim() : "", img: img ? img.getAttribute("src") : "", date: dt ? dt.textContent.trim() : "" });
+    });
+    if (!posts.length) return;
+    blogCss();
+    var waN = PHONE.replace(/\D/g, "");
+    var dateBadge = function (p) { var d = blogDate(p.date); return d ? '<span class="bl-date"><b>' + esc(d[0]) + "</b><small>" + esc(d[1]) + "</small></span>" : ""; };
+    var card = function (p, i) {
+      return '<a class="bl-card" data-i="' + i + '" href="' + esc(p.url) + '"><span class="bl-img"><img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy" width="1200" height="675">' + dateBadge(p) + "</span>" +
+        '<span class="bl-body"><h3>' + esc(p.title) + '</h3><p class="bl-ex">' + esc(p.ex) + '</p><span class="bl-meta" data-min></span><span class="bl-more">اقرأ المقال <span aria-hidden="true">&larr;</span></span></span></a>';
+    };
+    var f = posts[0], rest = posts.slice(1);
+    var box = document.createElement("section");
+    box.className = "k360-site k360-blog";
+    box.innerHTML =
+      '<div class="bl-hero"><span class="bl-tag">&#x1F4DA; مركز المعلومات</span><h1>دليلك لعالم <em>الكفرات والسيارات</em></h1>' +
+      "<p>مقالات عملية تساعدك تعرف مقاس كفرك وتختار الإطار المناسب لسيارتك قبل ما تطلب.</p>" +
+      '<div class="bl-stats"><span>' + (posts.length === 2 ? "<b>مقالان</b>" : "<b>" + posts.length + "</b>" + (posts.length > 2 && posts.length < 11 ? "مقالات" : "مقال")) + "</span><span>شرح مبسّط بالصور والجداول</span><span>من فريق كفرات 360</span></div></div>" +
+      '<a class="bl-feat" data-i="0" href="' + esc(f.url) + '"><span class="bl-img"><img src="' + esc(f.img) + '" alt="' + esc(f.title) + '" width="1200" height="675">' + dateBadge(f) + "</span>" +
+      '<span class="bl-body"><span class="bl-new">أحدث مقال</span><h2>' + esc(f.title) + '</h2><p class="bl-ex">' + esc(f.ex) + '</p><span class="bl-meta" data-min></span><span class="bl-btn">اقرأ المقال</span></span></a>' +
+      (rest.length ? '<h2 class="bl-h">كل المقالات</h2><div class="bl-grid">' + rest.map(function (p, i) { return card(p, i + 1); }).join("") + "</div>" : "") +
+      '<div class="bl-cta"><div><b>محتار في مقاس كفرات سيارتك؟</b><span>ابحث بالمقاس أو كلّم فريقنا ونساعدك تختار المناسب قبل الطلب.</span></div>' +
+      '<div class="bl-cta-b"><a class="p" href="' + base().replace(/\/?$/, "/") + '#k360-finder">ابحث بالمقاس</a><a class="w" href="https://wa.me/' + waN + '" target="_blank" rel="noopener">واتساب</a></div></div>';
+    /* hide Salla's own slider, sidebar and cards; keep its pagination */
+    [].forEach.call(wrap.children, function (c) { if (!c.querySelector || c.querySelector(".pagination, salla-infinite-scroll, [class*=pagination]")) return; c.style.display = "none"; });
+    [].forEach.call(wrap.querySelectorAll("salla-slider, nav[aria-label=Sidebar], .post-entry"), function (e) { e.style.display = "none"; });
+    wrap.insertBefore(box, wrap.firstChild);
+    posts.forEach(function (p, i) {
+      blogInfo(p.url).then(function (o) {
+        var el = box.querySelector('[data-i="' + i + '"]'); if (!el) return;
+        if (o.img) el.querySelector(".bl-img img").setAttribute("src", o.img);
+        if (o.min) el.querySelector("[data-min]").innerHTML = "&#x23F1; " + readTime(o.min);
+      });
+    });
+  }
+  function initBlogPost() {
+    if (!document.body.classList.contains("blog-single")) return;
+    var art = document.querySelector("main article"); if (!art || art.classList.contains("k360-art")) return;
+    blogCss(); art.classList.add("k360-art");
+    var wrapP = art.parentElement, h1 = wrapP.querySelector("h1"), meta = h1 && h1.nextElementSibling;
+    /* Salla's featured image is a shared placeholder; the article opens with its own cover */
+    var feat = wrapP.querySelector(":scope > img"); if (feat && art.querySelector("img")) feat.style.display = "none";
+    /* author shows as the store account name: show the team instead */
+    if (meta) [].forEach.call(meta.querySelectorAll('a[href*="/blog/author/"] span'), function (s) { s.textContent = "فريق كفرات 360"; });
+    var words = art.textContent.trim().split(/\s+/).length, min = Math.max(1, Math.round(words / 200));
+    var url = location.href.split("#")[0], title = h1 ? h1.textContent.trim() : document.title;
+    var head = document.createElement("div"); head.className = "k360-post-head";
+    var svgWa = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-3.5-.9-2.9-1.3-4.8-4.3-4.9-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg>';
+    var svgX = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+    var svgLink = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    head.innerHTML = '<a class="t" href="' + base().replace(/\/?$/, "/") + 'blog">مركز المعلومات</a><span class="r">&#x23F1; ' + readTime(min) + "</span>" +
+      '<span class="k360-share"><a href="https://wa.me/?text=' + encodeURIComponent(title + " " + url) + '" target="_blank" rel="noopener" aria-label="مشاركة عبر واتساب">' + svgWa + "</a>" +
+      '<a href="https://x.com/intent/post?text=' + encodeURIComponent(title) + "&url=" + encodeURIComponent(url) + '" target="_blank" rel="noopener" aria-label="مشاركة عبر إكس">' + svgX + "</a>" +
+      '<button type="button" aria-label="نسخ الرابط" data-copy>' + svgLink + "</button></span>";
+    (meta || h1 || art).insertAdjacentElement("afterend", head);
+    var cp = head.querySelector("[data-copy]");
+    cp.addEventListener("click", function () { try { navigator.clipboard.writeText(url); cp.innerHTML = "&#x2713;"; setTimeout(function () { cp.innerHTML = svgLink; }, 1500); } catch (e) {} });
+    /* the contents list turns into jump buttons to each section */
+    var hs = [].slice.call(art.querySelectorAll("h2"));
+    hs.forEach(function (h, i) { if (!h.id) h.id = "k360-s" + i; });
+    var tocH = hs.filter(function (h) { return /محتويات/.test(h.textContent); })[0], ol = tocH && tocH.nextElementSibling;
+    if (ol && /^(OL|UL)$/.test(ol.tagName)) {
+      var norm = function (s) { return s.replace(/[\s؟?:،,.]/g, ""); };
+      ol.classList.add("k360-toc");
+      [].forEach.call(ol.children, function (li) {
+        var txt = li.textContent.trim(), m = hs.filter(function (h) { return h !== tocH && (norm(h.textContent).indexOf(norm(txt)) >= 0 || norm(txt).indexOf(norm(h.textContent)) >= 0); })[0];
+        li.innerHTML = m ? '<a href="#' + m.id + '">' + esc(txt) + "</a>" : '<a href="#">' + esc(txt) + "</a>";
+        if (!m) li.style.display = "none";
+      });
+    }
+    /* reading progress */
+    var bar = document.createElement("div"); bar.className = "k360-progress"; document.body.appendChild(bar);
+    var prog = function () { var r = art.getBoundingClientRect(), tot = r.height - window.innerHeight; bar.style.width = (tot > 0 ? Math.min(100, Math.max(0, -r.top / tot * 100)) : 100) + "%"; };
+    window.addEventListener("scroll", prog, { passive: true }); prog();
+  }
+
   /* ---------- hero video: hide YouTube's own pause mark, never stay paused ---------- */
   function initHeroVideo() {
     var f = document.querySelector(".k360-hero__over iframe");
@@ -1215,6 +1371,8 @@
     initNav();
     initFooter();
     initDrawer();
+    initBlogIndex();
+    initBlogPost();
     initOfferBar();
     initHeroVideo();
   }
