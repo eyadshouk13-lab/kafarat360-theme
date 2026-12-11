@@ -296,7 +296,7 @@
     var l = function (n, t) { return [pageUrl(n), t]; };
     return {
       shop: [[home, "الصفحة الرئيسية"], l("offers", "العروض"), [pageUrl("deals", { t: "31", title: "عروض 3+1" }), "عروض 3+1"], [pageUrl("deals", { t: "22", title: "عروض 2+2" }), "عروض 2+2"], l("shop", "جميع المنتجات"), l("best", "الأكثر مبيعاً"), l("cats", "جميع التصنيفات"), l("brands", "العلامات التجارية"), [home + "#k360-finder", "ابحث بالمقاس"], [home + "#k360-garage", "ماي جراش"]],
-      about: [l("why", "من نحن")],
+      about: [l("why", "من نحن"), [home + "blog", "مركز المعلومات"]],
       areas: CITIES.map(function (c) { return [cityUrl(c), "الإطارات في " + c[1]]; }),
       cats: [[pageUrl("shop", { t: "car", title: TYPES.car }), "إطارات " + TYPES.car], [pageUrl("shop", { t: "suv", title: TYPES.suv }), "إطارات " + TYPES.suv], [pageUrl("shop", { t: "truck", title: TYPES.truck }), "إطارات " + TYPES.truck], [pageUrl("offers"), "عروض الإطارات"]],
       help: [l("sizes", "كيف تقرأ مقاس الإطار"), l("delivery", "التسليم والتركيب"), l("warranty", "ضمان الإطارات"), l("returns", "الإرجاع واسترداد المبلغ"), l("privacy", "سياسة الخصوصية"), l("terms", "الشروط والأحكام"), l("support", "خدمة العملاء")]
@@ -332,8 +332,15 @@
     }).catch(function () {});
   }
   function initDrawer() {
-    var ul = document.querySelector(".mm-ocd .main-menu"); if (!ul || ul.children.length) return;
-    ul.innerHTML = siteLinks().shop.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("");
+    /* Salla now adds its blog link ("مركز المعلومات") to the menu, so fill the drawer unless we already did; the blog link lives in the footer */
+    var ul = document.querySelector(".mm-ocd .main-menu"); if (ul && !ul.getAttribute("data-k360")) {
+      ul.setAttribute("data-k360", "1");
+      ul.innerHTML = siteLinks().shop.map(function (l) { return '<li><a href="' + l[0] + '">' + l[1] + "</a></li>"; }).join("");
+    }
+    [].forEach.call(document.querySelectorAll('.store-header a[href$="/blog"]'), function (a) {
+      if (a.closest(".mm-ocd")) return;
+      var li = a.closest("li") || a; li.style.display = "none";
+    });
   }
 
   /* ---------- hero video: hide YouTube's own pause mark, never stay paused ---------- */
