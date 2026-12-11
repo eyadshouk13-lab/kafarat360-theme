@@ -808,7 +808,7 @@
   var PAGES = { offers: "عروض الافتتاح", shop: "جميع المنتجات", best: "الأكثر مبيعاً", cats: "جميع التصنيفات", brands: "العلامات التجارية",
     deals: "عروض الكفرات", book: "حجز موعد التركيب", areas: "مجالات الخدمة", city: "الإطارات في مدينتك", why: "من نحن", delivery: "التسليم والتركيب", warranty: "ضمان الإطارات", returns: "الإرجاع واسترداد المبلغ",
     privacy: "سياسة الخصوصية", terms: "الشروط والأحكام", support: "خدمة العملاء", sizes: "كيف تقرأ مقاس الإطار" };
-  var PHONE = "+966555023836";
+  var PHONE = "+966555023627";
   var INFO = {
     why: '<div class="k360-about">' +
       '<section class="ab-hero"><span class="ab-tag">من نحن</span><h2>كفرات 360… متجر متخصص بالإطارات فقط</h2>' +
@@ -1355,6 +1355,45 @@
       }).join("") + "</div></div>";
   }
 
+  /* floating WhatsApp button, bottom-left; lifts above the product page's sticky buy bar */
+  var waLift = null;
+  function initWhatsApp() {
+    if (document.getElementById("k360-wa")) { if (waLift) waLift(); return; }
+    if (!document.body) return;
+    var st = document.createElement("style"); st.id = "k360-wa-css";
+    st.textContent = "#k360-wa{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:bottom .2s ease,transform .2s ease;text-decoration:none}" +
+      "#k360-wa:hover{transform:scale(1.06)}#k360-wa svg{width:31px;height:31px;position:relative}" +
+      "#k360-wa:before{content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;animation:k360wa 2.6s ease-out infinite}" +
+      "@keyframes k360wa{0%{transform:scale(1);opacity:.45}75%,100%{transform:scale(1.5);opacity:0}}" +
+      "@media (prefers-reduced-motion:reduce){#k360-wa:before{animation:none;opacity:0}}" +
+      "@media (min-width:1024px){#k360-wa{left:24px;bottom:24px;width:60px;height:60px}}" +
+      "html.mm-wrapper--opened #k360-wa,html.mm-wrapper_opened #k360-wa{display:none}";
+    document.head.appendChild(st);
+    var a = document.createElement("a");
+    a.id = "k360-wa"; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "تواصل معنا عبر واتساب");
+    a.innerHTML = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.96 12.96 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3Zm0 23.62c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.6 10.6 0 0 1 5.4 16c0-5.86 4.77-10.62 10.64-10.62 5.86 0 10.6 4.76 10.6 10.62 0 5.87-4.74 10.62-10.6 10.62Zm5.83-7.95c-.32-.16-1.89-.93-2.18-1.04-.3-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.99-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.09 1.3 3.3.16.21 2.25 3.43 5.45 4.81.76.33 1.35.53 1.82.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>';
+    var href = function () {
+      var msg = "السلام عليكم، عندي استفسار من متجر كفرات 360", h1 = document.querySelector(".product-single h1, .product-entry h1, main h1");
+      if (/\/p\d+/.test(location.pathname) && h1) msg += "\nعن المنتج: " + h1.textContent.trim() + "\n" + location.href.split("?")[0];
+      return "https://wa.me/" + PHONE.replace(/\D/g, "") + "?text=" + encodeURIComponent(msg);
+    };
+    a.href = href();
+    a.addEventListener("click", function () {
+      a.href = href();
+      try { if (window.ttq && ttq.track) ttq.track("Contact"); } catch (e) {}
+      try { if (window.fbq) fbq("track", "Contact"); } catch (e) {}
+    });
+    document.body.appendChild(a);
+    waLift = function () {
+      var bar = document.querySelector(".sticky-product-bar"), h = 0, vh = window.innerHeight;
+      if (bar && bar.offsetHeight) { var r = bar.getBoundingClientRect(); if (r.top < vh && r.bottom > vh - 4) h = vh - r.top; }
+      a.style.bottom = h ? Math.round(h + 12) + "px" : "";
+    };
+    window.addEventListener("scroll", waLift, { passive: true });
+    window.addEventListener("resize", waLift);
+    waLift();
+  }
+
   /* ---------- start ---------- */
   var INIT = { slider: initSlider, finder: initFinder, collections: initCollections, tabs: initTabs, garage: initGarage, shop: initShop, brands: initBrands, top: initTop, map: initMap, deals: initDeals };
   function scan() {
@@ -1376,6 +1415,7 @@
     initBlogPost();
     initOfferBar();
     initHeroVideo();
+    initWhatsApp();
   }
   var queued = false;
   function queue() { if (queued) return; queued = true; setTimeout(function () { queued = false; scan(); }, 150); }
