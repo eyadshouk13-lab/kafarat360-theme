@@ -339,7 +339,7 @@
     }
     [].forEach.call(document.querySelectorAll('.store-header a[href$="/blog"]'), function (a) {
       if (a.closest(".mm-ocd")) return;
-      var li = a.closest("li") || a; li.style.display = "none";
+      var li = a.closest("li") || a; li.style.setProperty("display", "none", "important");
     });
   }
 
