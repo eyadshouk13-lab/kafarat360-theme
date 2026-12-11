@@ -306,7 +306,9 @@
   function initFooter() {
     var f = document.querySelector(".store-footer"); if (!f || f.querySelector(".k360-foot")) return;
     var L = siteLinks();
-    var pay = [].map.call(f.querySelectorAll(".s-payments-list img, [class*=payment] img"), function (i) { return i.getAttribute("src"); }).filter(Boolean);
+    var pay = [].map.call(f.querySelectorAll(".s-payments-list img, [class*=payment] img"), function (i) { return i.getAttribute("src"); })
+      /* our own sharp Tabby / Tamara / MISpay logos are added below, so drop Salla's small blurry copies and any repeats */
+      .filter(function (s, k, a) { return s && a.indexOf(s) === k && !/tabby|tamara|mispay/i.test(s); });
     var grp = function (id, title, arr) { return '<details class="k360-foot__grp" data-g="' + id + '"><summary>' + title + "</summary><ul>" + arr.map(function (x) { return '<li><a href="' + x[0] + '">' + x[1] + "</a></li>"; }).join("") + "</ul></details>"; };
     var box = document.createElement("div");
     box.className = "k360-foot";
@@ -349,6 +351,7 @@
           ".mm-ocd .main-menu.k360-dr li.dr-cta a{background:linear-gradient(135deg,#7c4dff,#5b2ee0);color:#fff!important;padding:14px!important;margin-bottom:4px;box-shadow:0 6px 16px rgba(124,77,255,.3)}" +
           ".k360-dr li.dr-cta .dr-i{background:rgba(255,255,255,.18);color:#fff}.k360-dr li.dr-cta .dr-t small{color:rgba(255,255,255,.85)}" +
           ".k360-dr li.dr-hot .dr-i{background:#fff3df;color:#e08600}" +
+          "@media (min-width:1024px){.store-header .main-menu.k360-dr{display:none!important}}" +
           ".k360-dr .dr-b{margin-inline-start:auto;font-size:11px;font-weight:700;background:#ff4d4f;color:#fff;border-radius:999px;padding:2px 8px}";
         document.head.appendChild(st);
       }
