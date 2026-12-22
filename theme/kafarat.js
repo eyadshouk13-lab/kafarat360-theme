@@ -11,7 +11,7 @@
 (function () {
   "use strict";
 
-  var DATA = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c255c050c1fbe2bf67d3ad7f89023b4043182087/data/";
+  var DATA = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c854ad63d3ac4b716b30157ee0e461664a470812/data/";
   var IMG = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c255c050c1fbe2bf67d3ad7f89023b4043182087/p/";
   var TYPES = { car: "سيارات ركاب", suv: "SUV ودفع رباعي", truck: "نقل خفيف" };
   var COLLECTIONS = [
@@ -778,8 +778,8 @@
   var PAYLOGO = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@b76dc2d34d43860c03a00519e63ddbd596886288/pay/";
   var BNPL_IMGS = '<img class="k360-bn tabby" src="' + PAYLOGO + 'tabby.svg" alt="Tabby" loading="lazy"><img class="k360-bn tamara" src="' + PAYLOGO + 'tamara.svg" alt="Tamara" loading="lazy"><img class="k360-bn mispay" src="' + PAYLOGO + 'mispay.png" alt="MISpay" loading="lazy">';
   var BNPL = '<div class="k360-bnpl"><span>قسّطها مع</span>' + BNPL_IMGS + "</div>";
-  /* per-product offers copied from the competitor's lists: 3+1 (17 tires) and 2+2 (89 tires), data/offers.json */
-  var DEALS = { "31": {}, "22": {} }, OFFERS_END = new Date("2026-12-01T00:00:00+03:00");
+  /* per-product offers, the same tyres as the Salla offer categories (3+1 Bridgestone, 2+2 Sailun and Maxxis), data/offers.json. Set OFFERS_END to a Date to show a countdown */
+  var DEALS = { "31": {}, "22": {} }, OFFERS_END = null;
   var dealsReady = load("offers.json").then(function (o) { (o.p31 || []).forEach(function (i) { DEALS["31"][i] = 1; }); (o.p22 || []).forEach(function (i) { DEALS["22"][i] = 1; }); }).catch(function () {});
   function dealOf(p) { return !offerOn() ? "" : DEALS["31"][p.i] ? "31" : DEALS["22"][p.i] ? "22" : ""; }
   function dealLabel(t) { return t === "31" ? "اشترِ 3 والرابع مجاناً" : t === "22" ? "اشترِ 2 واحصل على 2 مجاناً" : "مجموعة كاملة"; }
@@ -1231,7 +1231,7 @@
   /* ---------- deals: home section "عروض 360" with countdown + the 3+1 / 2+2 pages ---------- */
   function dealList(D, t) { return Object.keys(DEALS[t]).map(function (k) { return D.m[k]; }).filter(Boolean); }
   function leftText() {
-    var ms = OFFERS_END - Date.now(); if (ms <= 0) return null;
+    var ms = OFFERS_END ? OFFERS_END - Date.now() : 0; if (ms <= 0) return null;
     var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
     return { d: d, h: h, m: m, s: s };
   }
@@ -1251,6 +1251,7 @@
       }
       function tick() {
         var L = leftText();
+        if (!OFFERS_END) { tm.style.display = "none"; return; }
         if (!L) { tm.innerHTML = "<b>انتهى العرض</b>"; return; }
         var z = function (n) { return (n < 10 ? "0" : "") + n; };
         tm.innerHTML = '<span class="dl-clock">&#x23F1; ينتهي بعد <b>' + L.d + "</b> يوم <b>" + z(L.h) + ":" + z(L.m) + ":" + z(L.s) + "</b></span>";
