@@ -32,6 +32,12 @@
   }
   function price(p) { return p.s && p.s < p.pr ? p.s : p.pr; }
   function money(n) { return Math.round(n).toLocaleString("ar-SA") + " ر.س"; }
+  /* Salla adds " | كفرات 360" to every page title, and many saved titles already end with it: keep it once */
+  (function () {
+    var S = " | كفرات 360", t = document.title;
+    while (t.slice(-S.length * 2) === S + S) t = t.slice(0, -S.length);
+    if (t !== document.title) document.title = t;
+  })();
   function warranty(p) { return !p.g ? "الوكيل" : p.g === 1 ? "سنة" : p.g === 2 ? "سنتين" : p.g === 2.5 ? "سنتين ونصف" : p.g + " سنوات"; }
   function sizeOf(p) { return p.w + (p.p ? "/" + p.p : "") + "R" + p.r; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
