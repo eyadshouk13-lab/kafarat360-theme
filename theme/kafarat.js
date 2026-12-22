@@ -11,8 +11,8 @@
 (function () {
   "use strict";
 
-  var DATA = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@0273786c13a3c7d4ad0a41bc75d79db4fd8748a5/data/";
-  var IMG = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@b76dc2d34d43860c03a00519e63ddbd596886288/p/";
+  var DATA = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c255c050c1fbe2bf67d3ad7f89023b4043182087/data/";
+  var IMG = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c255c050c1fbe2bf67d3ad7f89023b4043182087/p/";
   var TYPES = { car: "سيارات ركاب", suv: "SUV ودفع رباعي", truck: "نقل خفيف" };
   var COLLECTIONS = [
     { id: "sport", ar: "سبورت", desc: "ثبات على السرعات العالية واستجابة دقيقة", test: function (p) { return /PILOT SPORT|P ?ZERO|POTENZA|EAGLE F1|SPORTCONTACT|VENTUS S1|ADVAN|PS4|SPORT MAXX/i.test(p.n); } },
@@ -261,7 +261,7 @@
   }
 
   /* ---------- brand strip (website markup) ---------- */
-  var LOGO = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@e7c1e33f20ca7352199d185905fec633191ef94b/";
+  var LOGO = "https://cdn.jsdelivr.net/gh/eyadshouk13-lab/kafarat360-theme@c255c050c1fbe2bf67d3ad7f89023b4043182087/";
   function brandUrl(b) { return base().replace(/\/?$/, "/") + "b/brand-" + b.i; }
   function initBrands(el) {
     load("brands.json").then(function (bs) {
