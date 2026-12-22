@@ -32,6 +32,7 @@
   }
   function price(p) { return p.s && p.s < p.pr ? p.s : p.pr; }
   function money(n) { return Math.round(n).toLocaleString("ar-SA") + " ر.س"; }
+  function warranty(p) { return !p.g ? "الوكيل" : p.g === 1 ? "سنة" : p.g === 2 ? "سنتين" : p.g === 2.5 ? "سنتين ونصف" : p.g + " سنوات"; }
   function sizeOf(p) { return p.w + (p.p ? "/" + p.p : "") + "R" + p.r; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function base() { return (window.salla && salla.url && salla.url.get) ? salla.url.get("") : "/"; }
@@ -702,7 +703,7 @@
           (off || (n === 4 && t) ? '<s style="display:block;font-size:12px;color:var(--muted);font-weight:400">' + money(p.pr * n) + "</s>" : "") + "</em></label>";
       }
       box.innerHTML =
-        '<div class="pd-top"><span class="tag">' + esc(TYPES[p.t] || "") + '</span><span class="tag green">&#x1F6E1;&#xFE0F; الضمان: ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span>" + (p.f ? '<span class="tag">Run Flat</span>' : "") + "</div>" +
+        '<div class="pd-top"><span class="tag">' + esc(TYPES[p.t] || "") + '</span><span class="tag green">&#x1F6E1;&#xFE0F; الضمان: ' + (warranty(p)) + "</span>" + (p.f ? '<span class="tag">Run Flat</span>' : "") + "</div>" +
         '<div class="kv"><div><small>الموديل</small><b>' + esc(p.m) + "</b></div><div><small>سنة الإنتاج</small><b>" + (p.y ? "تاريخ " + p.y : "-") + "</b></div><div><small>مصنوع في</small><b>" + esc(p.c || "-") + "</b></div><div><small>المقاس</small><b dir=\"ltr\">" + sizeOf(p) + "</b></div></div>" +
         '<div class="pd-pkgs"><b>اختر الباقة</b><div class="pd-pkg-grid">' + pk(1, "كفر واحد", "لاستبدال كفر واحد", false) + pk(2, "باقة الكفرين", "للأمام أو الخلف", false) + pk(4, "باقة الـ 4 كفرات", "طقم كامل للسيارة", true) + "</div>" +
         '<div class="buy-row" style="margin-top:12px"><div class="total">الإجمالي: <b data-total></b></div></div></div>' +
@@ -887,7 +888,7 @@
       '<div class="card-body">' +
       '<div class="card-brand">' + (logo ? '<img src="' + LOGO + esc(logo) + '" alt="">' : "") + "<span>" + esc(p.b) + "</span></div>" +
       '<a href="' + url + '" class="card-title">' + sizeOf(p) + " " + esc(p.b) + " " + esc(p.m) + "</a>" +
-      '<div class="card-meta"><span>🛡️ ضمان ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span><span>" + esc(p.c || "") + (p.y ? " · " + p.y : "") + "</span></div>" +
+      '<div class="card-meta"><span>🛡️ ضمان ' + (warranty(p)) + "</span><span>" + esc([p.c, p.y].filter(Boolean).join(" · ")) + "</span></div>" +
       '<div class="price"><b>' + money(u) + "</b>" + (off ? "<s>" + money(p.pr) + "</s>" : "") + "<small>للإطار</small></div>" +
       '<div class="pkgs">' + pk1(p, u, p.i) +
       '<button type="button" class="pkg" data-add="' + p.i + '" data-q="2"><span class="pkg-t">باقة كفرين</span><b>' + money(u * 2) + "</b>" + (off ? "<s>" + money(p.pr * 2) + "</s>" : "") + "<small>🛒 أضف</small></button>" +
@@ -1209,7 +1210,7 @@
       box.className = "k360-site k360-cx";
       box.innerHTML =
         '<div class="card-brand">' + (logo ? '<img src="' + LOGO + esc(logo) + '" alt="">' : "") + "<span>" + esc(p.b) + "</span></div>" +
-        '<div class="card-meta"><span>&#x1F6E1;&#xFE0F; ضمان ' + (p.g ? p.g + " سنوات" : "الوكيل") + "</span><span>" + esc(p.c || "") + (p.y ? " · " + p.y : "") + "</span></div>" +
+        '<div class="card-meta"><span>&#x1F6E1;&#xFE0F; ضمان ' + (warranty(p)) + "</span><span>" + esc([p.c, p.y].filter(Boolean).join(" · ")) + "</span></div>" +
         '<div class="price"><b>' + money(u) + "</b>" + (off ? "<s>" + money(p.pr) + "</s>" : "") + "<small>للإطار</small></div>" +
         '<div class="pkgs">' + pk1(p, u, id) +
         '<button type="button" class="pkg" data-add="' + id + '" data-q="2"><span class="pkg-t">باقة كفرين</span><b>' + money(u * 2) + "</b>" + (off ? "<s>" + money(p.pr * 2) + "</s>" : "") + "<small>&#x1F6D2; أضف</small></button>" +
